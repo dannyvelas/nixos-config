@@ -212,6 +212,12 @@ in
         IdentityFile = "~/.ssh/id_ed25519_vultr";
         IdentitiesOnly = "yes";
       };
+      settings."45.77.73.20" = {
+        User = "admin";
+        Port = 27983;
+        IdentityFile = "~/.ssh/id_ed25519_parkspot-kamal";
+        IdentitiesOnly = "yes";
+      };
     };
 
     services.ssh-agent.enable = true;
