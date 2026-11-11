@@ -2,9 +2,8 @@
   description = "NixOS configuration for mbp";
 
   inputs = {
-    # Pinned to the exact nixpkgs revision this system was already built from,
-    # so this migration is structural only, not an upgrade.
     nixpkgs.url = "github:NixOS/nixpkgs/6fcc160353f63555b560f25588925133c8f61f2a";
+    nixpkgs-claude-code.url = "github:NixOS/nixpkgs/5ee9f0ecf9ea4ef788544118d184a5d37baf5eee";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
@@ -12,13 +11,21 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }: {
-    nixosConfigurations.mbp = nixpkgs.lib.nixosSystem {
+  outputs = { self, nixpkgs, nixpkgs-claude-code, home-manager, ... }:
+    let
       system = "x86_64-linux";
-      modules = [
-        ./configuration.nix
-        home-manager.nixosModules.home-manager
-      ];
+      pkgs-claude-code = import nixpkgs-claude-code {
+        inherit system;
+        config.allowUnfree = true;
+      };
+    in {
+      nixosConfigurations.mbp = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { inherit pkgs-claude-code; };
+        modules = [
+          ./configuration.nix
+          home-manager.nixosModules.home-manager
+        ];
+      };
     };
-  };
 }

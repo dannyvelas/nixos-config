@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, pkgs-claude-code, ... }:
 let
   # Official Slack CLI (slack login/run/deploy, for building Slack apps) isn't in
   # nixpkgs -- only "slack-cli" there is rockymadden/slack-cli, an unrelated legacy-
@@ -78,7 +78,7 @@ in
     brightnessctl
     btop
     bws         # Bitwarden Secrets Manager CLI
-    claude-code
+    pkgs-claude-code.claude-code
     dnsutils    # dig
     ffmpeg      # trim/convert the clips wf-recorder produces
     fzf         # fish shell integration, see ../dotfiles/.config/fish/config.fish
