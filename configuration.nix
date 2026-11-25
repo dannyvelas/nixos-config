@@ -112,6 +112,7 @@ in
     wofi        # app launcher
     xdg-utils   # xdg-open/xdg-mime; dispatches `open` to the right app by MIME type
     yq-go       # YAML processor (mikefarah's, not the Python jq-wrapper yq)
+    zoom-us     # Zoom video conferencing
     zoxide      # fish shell integration, see ../dotfiles/.config/fish/config.fish
   ] ++ (
     # LazyVim (../dotfiles/.config/nvim) uses Mason to install LSP servers,
