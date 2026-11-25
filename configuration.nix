@@ -95,12 +95,14 @@ in
     mpv         # video player
     nautilus    # file manager; default handler for inode/directory, see xdg.mimeApps below
     neovim
+    nmap
     obsidian
     openssl
     playerctl   # media key bindings in sway/config
     rclone      # Google Drive access; no official Linux client exists
     ripgrep     # rg
     slackCliOfficial  # official Slack CLI, see `let` block at top for why
+    spotify-player    # TUI Spotify client
     tmux
     tuigreet
     vultr-cli   # official Vultr CLI
