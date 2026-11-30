@@ -293,6 +293,10 @@ in
 
   services.mbpfan.enable = true;
   hardware.enableRedistributableFirmware = true;
+
+  # built-in FaceTime HD camera is a Broadcom 1570 PCIe device (not a standard
+  # USB webcam), needs the out-of-tree facetimehd driver + unfree Apple firmware
+  hardware.facetimehd.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   system.stateVersion = "26.05";
