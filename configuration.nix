@@ -105,6 +105,7 @@ in
     spotify-player    # TUI Spotify client
     tmux
     tuigreet
+    unzip
     vultr-cli   # official Vultr CLI
     waybar      # status bar
     wf-recorder # screen recording; see sway/config for keybind
