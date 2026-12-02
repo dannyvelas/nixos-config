@@ -99,11 +99,13 @@ in
     obsidian
     openssl
     playerctl   # media key bindings in sway/config
+    python3
     rclone      # Google Drive access; no official Linux client exists
     ripgrep     # rg
     slackCliOfficial  # official Slack CLI, see `let` block at top for why
     spotify-player    # TUI Spotify client
     tmux
+    tokei       # count lines of code
     tuigreet
     unzip
     vultr-cli   # official Vultr CLI
